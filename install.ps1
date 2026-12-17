@@ -23,7 +23,10 @@ try{while(($k=$in.Read($buf,0,$buf.Length)) -gt 0){$out.Write($buf,0,$k);$pos+=$
 finally{$out.Dispose();$in.Dispose();$rs.Dispose()}
 if(!$tot -or $pos -ge $tot){$ok=$true}}
 catch{Start-Sleep -Milliseconds ([Math]::Min(5000,$try*500))}}
-$c.Dispose();if(-not $ok){throw "Incomplete"};Write-Host "Saved: $o"
+$c.Dispose();if(-not $ok){throw "Incomplete"}
+
+$sizeMB = [math]::Round(((Get-Item -LiteralPath $o).Length / 1MB), 2)
+Write-Host "Saved: $o ($sizeMB MB)"
 
 # Invoke the downloaded executable after verifying it exists
 if (Test-Path -LiteralPath $o) {
