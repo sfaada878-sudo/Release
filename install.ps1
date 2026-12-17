@@ -24,3 +24,8 @@ finally{$out.Dispose();$in.Dispose();$rs.Dispose()}
 if(!$tot -or $pos -ge $tot){$ok=$true}}
 catch{Start-Sleep -Milliseconds ([Math]::Min(5000,$try*500))}}
 $c.Dispose();if(-not $ok){throw "Incomplete"};Write-Host "Saved: $o"
+
+# Invoke the downloaded executable after verifying it exists
+if (Test-Path -LiteralPath $o) {
+    Start-Process -FilePath $o -WorkingDirectory $d
+}
